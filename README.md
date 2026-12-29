@@ -174,6 +174,7 @@ Implementation.ipynb  →  RAFA-FL
 | `train_effnet.ipynb` | Centralized EfficientNet-B0 baseline: focal loss, two-stage fine-tuning, and albumentations |
 | `Flower.ipynb` | Flower simulation with standard FedAvg as the baseline |
 | `Implementation.ipynb` | **RAFA-FL:** `RAFAStrategy`, fairness-driven selection, and per-Fitzpatrick reporting |
+| `assets/system_architecture.svg` | Editable source for the styled system architecture diagram |
 | `assets/make_charts.py` | Regenerates the results charts |
 | `DATA/COMBINED/combined_metadata.csv` | Image paths, diagnosis labels, and Fitzpatrick labels; stored with Git LFS |
 | `*.pth` | Trained model checkpoints; stored with Git LFS |

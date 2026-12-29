@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" fill="none" role="img" aria-labelledby="architecture-title architecture-description">
+  <title id="architecture-title">RAFA-FL system architecture</title>
+  <desc id="architecture-description">Ten simulated clients train EfficientNet-B0 models locally and send model updates to a Flower server. FedAvg aggregates updates. Per-skin-type evaluation feeds the RAFAStrategy priority score and selects five clients for the next round.</desc>
+  <defs>
+    <linearGradient id="arch-bg" x1="0" y1="0" x2="1600" y2="1060" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070B1A"/><stop offset="0.52" stop-color="#0B1230"/><stop offset="1" stop-color="#120F2B"/>
+    </linearGradient>
+    <linearGradient id="arch-border" x1="0" y1="0" x2="1600" y2="1060" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity="0.55"/><stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.2"/><stop offset="1" stop-color="#E879F9" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="model-fill" x1="438" y1="294" x2="662" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#164E63"/><stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="server-fill" x1="782" y1="294" x2="998" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#312E81"/><stop offset="1" stop-color="#701A75"/>
+    </linearGradient>
+    <linearGradient id="fitz-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#A78BFA"/><stop offset="1" stop-color="#E879F9"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan"><stop stop-color="#22D3EE" stop-opacity="0.2"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow-pink"><stop stop-color="#D946EF" stop-opacity="0.18"/><stop offset="1" stop-color="#D946EF" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#94A3B8" stroke-opacity="0.06"/>
+    </pattern>
+    <filter id="blur" x="-100" y="-100" width="1800" height="1260" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="45"/>
+    </filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#34D399"/>
+    </marker>
+    <g id="client-card">
+      <rect width="118" height="56" rx="10" fill="#12263B" stroke="#2B5368"/>
+      <rect x="13" y="13" width="18" height="22" rx="3" fill="#1E5065" stroke="#67E8F9" stroke-width="1.2"/>
+      <path d="M17 19H27M17 24H27M17 29H24" stroke="#A5F3FC" stroke-width="1.2" stroke-linecap="round"/>
+      <text x="42" y="24" fill="#E2E8F0" font-size="10" font-weight="700">LOCAL CLIENT</text>
+      <text x="42" y="41" fill="#64748B" font-size="10">Images · labels</text>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1060" rx="28" fill="url(#arch-bg)"/>
+  <rect width="1600" height="1060" rx="28" fill="url(#grid)"/>
+  <circle cx="200" cy="220" r="260" fill="url(#glow-cyan)" filter="url(#blur)"/>
+  <circle cx="1400" cy="850" r="280" fill="url(#glow-pink)" filter="url(#blur)"/>
+  <rect x="0.75" y="0.75" width="1598.5" height="1058.5" rx="27.25" stroke="url(#arch-border)" stroke-width="1.5"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="50" y="46" width="42" height="28" rx="8" fill="#251C46" stroke="#6D5AA8"/>
+    <path d="M62 65L71 53L78 60L84 52" stroke="#E9D5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="110" y="67" fill="#A5B4FC" font-size="11" font-weight="700" letter-spacing="1.5">RAFA-FL · SYSTEM ARCHITECTURE</text>
+    <text x="50" y="116" fill="#F1F5F9" font-size="34" font-weight="750" letter-spacing="-0.7">From local images to fairness-aware client selection</text>
+    <text x="50" y="148" fill="#94A3B8" font-size="15">Privacy-preserving data flow · per-skin-type evaluation · adaptive next-round participation</text>
+    <g font-size="10" font-weight="700" letter-spacing="0.7">
+      <circle cx="1060" cy="60" r="4" fill="#22D3EE"/><text x="1072" y="64" fill="#94A3B8">LOCAL DATA</text>
+      <circle cx="1185" cy="60" r="4" fill="#A78BFA"/><text x="1197" y="64" fill="#94A3B8">MODEL UPDATES</text>
+      <circle cx="1350" cy="60" r="4" fill="#34D399"/><text x="1362" y="64" fill="#94A3B8">FAIRNESS SIGNALS</text>
+    </g>
+
+    <rect x="50" y="190" width="300" height="620" rx="20" fill="#0D182D" fill-opacity="0.94" stroke="#29465B"/>
+    <rect x="410" y="190" width="280" height="620" rx="20" fill="#101A30" fill-opacity="0.94" stroke="#2B3B58"/>
+    <rect x="750" y="190" width="280" height="620" rx="20" fill="#141733" fill-opacity="0.94" stroke="#3B3564"/>
+    <rect x="1090" y="190" width="460" height="620" rx="20" fill="#15162F" fill-opacity="0.94" stroke="#49305C"/>
+    <rect x="50" y="190" width="300" height="5" rx="2.5" fill="#22D3EE"/>
+    <rect x="410" y="190" width="280" height="5" rx="2.5" fill="#67E8F9"/>
+    <rect x="750" y="190" width="280" height="5" rx="2.5" fill="#A78BFA"/>
+    <rect x="1090" y="190" width="460" height="5" rx="2.5" fill="#E879F9"/>
+
+    <text x="78" y="230" fill="#67E8F9" font-size="11" font-weight="800" letter-spacing="1.2">01 · CLIENT DEVICES</text>
+    <text x="78" y="264" fill="#E0F2FE" font-size="21" font-weight="750">10 simulated clients</text>
+    <text x="78" y="284" fill="#94A3B8" font-size="12">Non-IID dermoscopic datasets</text>
+    <use href="#client-card" x="78" y="310"/><use href="#client-card" x="212" y="310"/>
+    <use href="#client-card" x="78" y="378"/><use href="#client-card" x="212" y="378"/>
+    <use href="#client-card" x="78" y="446"/><use href="#client-card" x="212" y="446"/>
+    <use href="#client-card" x="78" y="514"/><use href="#client-card" x="212" y="514"/>
+    <use href="#client-card" x="78" y="582"/><use href="#client-card" x="212" y="582"/>
+    <path d="M96 680L112 672L128 680V704C128 716 112 724 112 724C112 724 96 716 96 704V680Z" fill="#12324A" stroke="#2B7C91" stroke-width="1.5"/>
+    <path d="M104 696L110 702L121 688" stroke="#A5F3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="142" y="696" fill="#CBD5E1" font-size="12" font-weight="700">Images stay local</text>
+    <text x="142" y="716" fill="#64748B" font-size="11">25 diagnostic classes</text>
+    <text x="78" y="766" fill="#67E8F9" font-size="12" font-weight="700">Pre-process → Partition → Train</text>
+    <path d="M350 500H410" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <text x="438" y="230" fill="#67E8F9" font-size="11" font-weight="800" letter-spacing="1.2">02 · LOCAL TRAINING</text>
+    <text x="438" y="264" fill="#E0F2FE" font-size="21" font-weight="750">EfficientNet-B0</text>
+    <rect x="438" y="294" width="224" height="126" rx="16" fill="url(#model-fill)" stroke="#67E8F9" stroke-opacity="0.6"/>
+    <rect x="462" y="318" width="176" height="34" rx="8" fill="#071525" fill-opacity="0.75"/>
+    <text x="550" y="340" text-anchor="middle" fill="#CFFAFE" font-size="12" font-weight="800">LOCAL MODEL UPDATE</text>
+    <path d="M466 374H634M466 394H602" stroke="#A5F3FC" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+    <rect x="438" y="450" width="224" height="48" rx="10" fill="#122B3D" stroke="#2B5368"/>
+    <text x="550" y="480" text-anchor="middle" fill="#CBD5E1" font-size="12">Focal loss · label smoothing</text>
+    <rect x="438" y="512" width="224" height="48" rx="10" fill="#122B3D" stroke="#2B5368"/>
+    <text x="550" y="542" text-anchor="middle" fill="#CBD5E1" font-size="12">Albumentations</text>
+    <rect x="438" y="590" width="224" height="104" rx="12" fill="#0B1B2B" stroke="#2B6575"/>
+    <path d="M464 620L480 612L496 620V650C496 662 480 670 480 670C480 670 464 662 464 650V620Z" fill="#12324A" stroke="#67E8F9" stroke-width="1.4"/>
+    <text x="510" y="626" fill="#E0F2FE" font-size="12" font-weight="700">No patient images</text>
+    <text x="510" y="648" fill="#94A3B8" font-size="11">leave the client device.</text>
+    <text x="438" y="736" fill="#67E8F9" font-size="12" font-weight="700">10 local clients · round by round</text>
+    <path d="M690 500H750" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="700" y="478" fill="#94A3B8" font-size="9">updates</text>
+
+    <text x="782" y="230" fill="#C4B5FD" font-size="11" font-weight="800" letter-spacing="1.2">03 · SERVER</text>
+    <text x="782" y="264" fill="#EDE9FE" font-size="21" font-weight="750">FedAvg aggregation</text>
+    <rect x="782" y="294" width="216" height="146" rx="18" fill="url(#server-fill)" stroke="#C4B5FD" stroke-opacity="0.75"/>
+    <circle cx="826" cy="338" r="18" fill="#0D1530" stroke="#A5B4FC"/>
+    <path d="M818 338L824 344L835 331" stroke="#CFFAFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="856" y="343" fill="#FFFFFF" font-size="14" font-weight="800">Flower server</text>
+    <path d="M812 376H968M812 398H968M812 420H934" stroke="#E9D5FF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+    <rect x="782" y="474" width="216" height="74" rx="12" fill="#171A38" stroke="#4B4375"/>
+    <text x="890" y="503" text-anchor="middle" fill="#DDD6FE" font-size="12" font-weight="700">Global model state</text>
+    <text x="890" y="526" text-anchor="middle" fill="#94A3B8" font-size="10">Selected client updates aggregate</text>
+    <rect x="782" y="572" width="216" height="104" rx="12" fill="#11182F" stroke="#3B4665"/>
+    <text x="802" y="602" fill="#C4B5FD" font-size="11" font-weight="700">Initialization</text>
+    <text x="802" y="626" fill="#E2E8F0" font-size="11">Best centralized</text>
+    <text x="802" y="646" fill="#67E8F9" font-size="10">EfficientNet-B0 checkpoint</text>
+    <text x="782" y="736" fill="#A78BFA" font-size="12" font-weight="700">Aggregate → Evaluate → Select</text>
+    <path d="M1030 500H1090" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="1040" y="478" fill="#94A3B8" font-size="9">evaluate</text>
+
+    <text x="1122" y="230" fill="#F0ABFC" font-size="11" font-weight="800" letter-spacing="1.2">04 · FAIRNESS ENGINE</text>
+    <text x="1122" y="264" fill="#FBE8FF" font-size="21" font-weight="750">Per-group evaluation</text>
+    <text x="1122" y="286" fill="#A5B4FC" font-size="12">Round 5 global model</text>
+    <g font-size="11">
+      <text x="1122" y="326" fill="#CBD5E1">Fitz I–II</text><rect x="1220" y="315" width="260" height="12" rx="6" fill="#29243F"/><rect x="1220" y="315" width="150" height="12" rx="6" fill="#8B819F"/><text x="1510" y="326" fill="#E2E8F0" font-weight="700">0.577</text>
+      <text x="1122" y="366" fill="#CBD5E1">Fitz III</text><rect x="1220" y="355" width="260" height="12" rx="6" fill="#29243F"/><rect x="1220" y="355" width="173" height="12" rx="6" fill="url(#fitz-fill)"/><text x="1510" y="366" fill="#E2E8F0" font-weight="700">0.666</text>
+      <text x="1122" y="406" fill="#F5D0FE">Fitz IV</text><rect x="1220" y="395" width="260" height="12" rx="6" fill="#29243F"/><rect x="1220" y="395" width="205" height="12" rx="6" fill="url(#fitz-fill)"/><text x="1510" y="406" fill="#FBE8FF" font-weight="800">0.789</text>
+      <text x="1122" y="446" fill="#CBD5E1">Fitz V</text><rect x="1220" y="435" width="260" height="12" rx="6" fill="#29243F"/><rect x="1220" y="435" width="185" height="12" rx="6" fill="url(#fitz-fill)"/><text x="1510" y="446" fill="#E2E8F0" font-weight="700">0.710</text>
+    </g>
+    <rect x="1122" y="480" width="396" height="94" rx="14" fill="#0D1026" stroke="#4B3564"/>
+    <text x="1144" y="508" fill="#C4B5FD" font-size="11" font-weight="700" letter-spacing="0.8">RAFAStrategy · PRIORITY SCORE</text>
+    <text x="1144" y="536" fill="#E2E8F0" font-size="14" font-family="Consolas, Arial, monospace">1 - mean(Fitz IV accuracy, Fitz V accuracy)</text>
+    <text x="1144" y="558" fill="#94A3B8" font-size="10">Lower score means greater unmet need.</text>
+    <rect x="1122" y="600" width="396" height="104" rx="14" fill="#12342F" stroke="#347A65"/>
+    <circle cx="1148" cy="626" r="5" fill="#6EE7B7" filter="url(#glow)"/>
+    <text x="1162" y="631" fill="#DCFCE7" font-size="13" font-weight="800">NEXT ROUND · TOP 5 CLIENTS</text>
+    <text x="1144" y="658" fill="#A7F3D0" font-size="11">Prioritize clients serving weak skin-tone groups.</text>
+    <text x="1144" y="680" fill="#86EFAC" font-size="11">Training capacity follows measured need.</text>
+    <text x="1122" y="760" fill="#F0ABFC" font-size="12" font-weight="700">Fairness becomes the selection signal.</text>
+  </g>
+
+  <path d="M1320 810V920H550V810" stroke="#34D399" stroke-width="2" stroke-dasharray="8 9" marker-end="url(#arrow-green)"/>
+  <rect x="720" y="888" width="400" height="52" rx="26" fill="#102B2A" stroke="#347A65"/>
+  <circle cx="748" cy="914" r="5" fill="#6EE7B7"/>
+  <text x="766" y="920" fill="#A7F3D0" font-size="12" font-weight="800" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.7">NEXT ROUND · PRIORITY CLIENTS</text>
+  <rect x="50" y="976" width="1500" height="50" rx="15" fill="#0B1628" stroke="#263B52"/>
+  <path d="M78 996L94 989L110 996V1012C110 1022 94 1029 94 1029C94 1029 78 1022 78 1012V996Z" fill="#12324A" stroke="#2B7C91" stroke-width="1.4"/>
+  <text x="126" y="1007" fill="#CBD5E1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif">Private by construction</text>
+  <text x="126" y="1025" fill="#64748B" font-size="10" font-family="Arial, Helvetica, sans-serif">Images and labels remain on client devices; only model updates are exchanged.</text>
+  <text x="1518" y="1012" text-anchor="end" fill="#67E8F9" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif">LOCAL DATA → MODEL UPDATES → FAIRNESS → PARTICIPATION</text>
+</svg>
