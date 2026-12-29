@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" fill="none" role="img" aria-labelledby="hero-title hero-description">
+  <title id="hero-title">RAFA-FL</title>
+  <desc id="hero-description">Real-time adaptive fairness for multi-ethnic skin cancer diagnosis using federated learning. Patient images remain local while a server prioritizes fairness across clients.</desc>
+  <defs>
+    <linearGradient id="hero-background" x1="0" y1="0" x2="1200" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070B1A"/>
+      <stop offset="0.52" stop-color="#0B1230"/>
+      <stop offset="1" stop-color="#11102D"/>
+    </linearGradient>
+    <linearGradient id="hero-border" x1="0" y1="0" x2="1200" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity="0.65"/>
+      <stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#F472B6" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="hero-text" x1="64" y1="110" x2="620" y2="170" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CFFAFE">
+        <animate attributeName="stop-color" values="#CFFAFE;#E9D5FF;#CFFAFE" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="0.52" stop-color="#A5B4FC">
+        <animate attributeName="stop-color" values="#A5B4FC;#67E8F9;#A5B4FC" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#F0ABFC">
+        <animate attributeName="stop-color" values="#F0ABFC;#C4B5FD;#F0ABFC" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="server-fill" x1="870" y1="160" x2="974" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#164E63"/>
+      <stop offset="0.52" stop-color="#312E81"/>
+      <stop offset="1" stop-color="#701A75"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan">
+      <stop stop-color="#22D3EE" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-pink">
+      <stop stop-color="#D946EF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#D946EF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hero-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#94A3B8" stroke-opacity="0.075" stroke-width="1"/>
+    </pattern>
+    <filter id="soft-blur" x="-80" y="-80" width="1360" height="620" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="small-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="460" rx="28" fill="url(#hero-background)"/>
+  <rect width="1200" height="460" rx="28" fill="url(#hero-grid)"/>
+  <circle cx="170" cy="390" r="220" fill="url(#glow-cyan)" filter="url(#soft-blur)">
+    <animate attributeName="cx" values="170;300;170" dur="12s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1040" cy="90" r="230" fill="url(#glow-pink)" filter="url(#soft-blur)">
+    <animate attributeName="cy" values="90;170;90" dur="14s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="0.75" y="0.75" width="1198.5" height="458.5" rx="27.25" stroke="url(#hero-border)" stroke-width="1.5"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="64" y="48" width="244" height="36" rx="18" fill="#101A33" fill-opacity="0.92" stroke="#334155"/>
+    <circle cx="84" cy="66" r="4" fill="#22D3EE" filter="url(#small-glow)">
+      <animate attributeName="opacity" values="1;0.45;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="100" y="71" fill="#C4B5FD" font-size="11" font-weight="700" letter-spacing="1.5">MCA DISSERTATION · VIT</text>
+
+    <rect x="972" y="48" width="164" height="36" rx="18" fill="#101A33" fill-opacity="0.92" stroke="#334155"/>
+    <circle cx="992" cy="66" r="4" fill="#F0ABFC"/>
+    <text x="1006" y="71" fill="#E2E8F0" font-size="10" font-weight="700" letter-spacing="1.1">RESEARCH PROTOTYPE</text>
+
+    <text x="64" y="145" fill="url(#hero-text)" font-size="76" font-weight="800" letter-spacing="-2">RAFA-FL</text>
+    <text x="66" y="188" fill="#E2E8F0" font-size="21" font-weight="650">Real-time adaptive fairness for multi-ethnic skin cancer diagnosis</text>
+    <text x="66" y="220" fill="#94A3B8" font-size="16">Federated learning that prioritizes the skin tones average accuracy leaves behind.</text>
+
+    <rect x="64" y="252" width="194" height="38" rx="19" fill="#0E2A38" stroke="#1B6B82"/>
+    <circle cx="84" cy="271" r="4" fill="#22D3EE"/>
+    <text x="98" y="275" fill="#A5F3FC" font-size="10" font-weight="700" letter-spacing="0.8">PRIVACY-PRESERVING</text>
+    <rect x="274" y="252" width="170" height="38" rx="19" fill="#251C46" stroke="#6D5AA8"/>
+    <circle cx="294" cy="271" r="4" fill="#A78BFA"/>
+    <text x="308" y="275" fill="#DDD6FE" font-size="10" font-weight="700" letter-spacing="0.8">FAIRNESS-AWARE</text>
+    <rect x="460" y="252" width="204" height="38" rx="19" fill="#381C3B" stroke="#9D4C7C"/>
+    <circle cx="480" cy="271" r="4" fill="#F0ABFC"/>
+    <text x="494" y="275" fill="#FBCFE8" font-size="10" font-weight="700" letter-spacing="0.8">SKIN-TONE INCLUSIVE</text>
+
+    <rect x="64" y="312" width="590" height="76" rx="14" fill="#080F22" fill-opacity="0.96" stroke="#293653"/>
+    <path d="M64 337H654" stroke="#1E293B"/>
+    <circle cx="87" cy="324.5" r="4" fill="#FB7185"/>
+    <circle cx="103" cy="324.5" r="4" fill="#FBBF24"/>
+    <circle cx="119" cy="324.5" r="4" fill="#34D399"/>
+    <text x="88" y="354" fill="#A5B4FC" font-size="11" font-weight="700" letter-spacing="1">RAFAStrategy</text>
+    <text x="88" y="376" fill="#CBD5E1" font-size="14" font-family="Consolas, Arial, monospace">priority_score = 1 - ((fitz_4_acc + fitz_5_acc) / 2)</text>
+    <rect x="548" y="362" width="7" height="15" rx="1" fill="#22D3EE">
+      <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="66" y="416" fill="#64748B" font-size="13">Patient images stay local. Only model updates are exchanged.</text>
+  </g>
+
+  <g stroke="#64748B" stroke-opacity="0.42" stroke-width="1.5" fill="none">
+    <path d="M802 109C835 140 864 161 884 181" stroke-dasharray="5 7"/>
+    <path d="M1044 109C1010 140 981 161 960 181" stroke-dasharray="5 7"/>
+    <path d="M1060 220C1030 220 1005 220 984 220" stroke-dasharray="5 7"/>
+    <path d="M1044 331C1010 300 981 279 960 259" stroke-dasharray="5 7"/>
+    <path d="M802 331C835 300 864 279 884 259" stroke-dasharray="5 7"/>
+    <path d="M708 220C750 220 820 220 860 220" stroke-dasharray="5 7"/>
+  </g>
+
+  <circle cx="922" cy="220" r="104" stroke="#A78BFA" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 12">
+    <animateTransform attributeName="transform" type="rotate" from="0 922 220" to="360 922 220" dur="32s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="922" cy="220" r="82" stroke="#22D3EE" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 9">
+    <animateTransform attributeName="transform" type="rotate" from="360 922 220" to="0 922 220" dur="24s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="922" cy="220" r="63" fill="url(#server-fill)" stroke="#C4B5FD" stroke-width="1.5" filter="url(#small-glow)"/>
+  <text x="922" y="210" text-anchor="middle" fill="#CFFAFE" font-size="10" font-weight="700" letter-spacing="1.4" font-family="Arial, Helvetica, sans-serif">SERVER</text>
+  <text x="922" y="236" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" font-family="Arial, Helvetica, sans-serif">RAFA-FL</text>
+  <text x="922" y="255" text-anchor="middle" fill="#E9D5FF" font-size="9" font-weight="700" letter-spacing="1" font-family="Arial, Helvetica, sans-serif">FAIRNESS ENGINE</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(754 82)">
+      <rect width="96" height="54" rx="14" fill="#111C34" stroke="#3B4B6B"/>
+      <circle cx="17" cy="18" r="3.5" fill="#22D3EE"/>
+      <text x="48" y="23" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="700">CLIENT 01</text>
+      <text x="48" y="40" text-anchor="middle" fill="#64748B" font-size="9">Local training</text>
+    </g>
+    <g transform="translate(996 82)">
+      <rect width="96" height="54" rx="14" fill="#111C34" stroke="#3B4B6B"/>
+      <circle cx="17" cy="18" r="3.5" fill="#A78BFA"/>
+      <text x="48" y="23" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="700">CLIENT 02</text>
+      <text x="48" y="40" text-anchor="middle" fill="#64748B" font-size="9">Local training</text>
+    </g>
+    <g transform="translate(1060 193)">
+      <rect width="96" height="54" rx="14" fill="#111C34" stroke="#3B4B6B"/>
+      <circle cx="17" cy="18" r="3.5" fill="#F0ABFC"/>
+      <text x="48" y="23" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="700">CLIENT 03</text>
+      <text x="48" y="40" text-anchor="middle" fill="#64748B" font-size="9">Local training</text>
+    </g>
+    <g transform="translate(996 304)">
+      <rect width="96" height="54" rx="14" fill="#111C34" stroke="#3B4B6B"/>
+      <circle cx="17" cy="18" r="3.5" fill="#34D399"/>
+      <text x="48" y="23" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="700">CLIENT 04</text>
+      <text x="48" y="40" text-anchor="middle" fill="#64748B" font-size="9">Local training</text>
+    </g>
+    <g transform="translate(754 304)">
+      <rect width="96" height="54" rx="14" fill="#111C34" stroke="#3B4B6B"/>
+      <circle cx="17" cy="18" r="3.5" fill="#FBBF24"/>
+      <text x="48" y="23" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="700">CLIENT 05</text>
+      <text x="48" y="40" text-anchor="middle" fill="#64748B" font-size="9">Local training</text>
+    </g>
+    <g transform="translate(660 193)">
+      <rect width="96" height="54" rx="14" fill="#111C34" stroke="#3B4B6B"/>
+      <circle cx="17" cy="18" r="3.5" fill="#67E8F9"/>
+      <text x="48" y="23" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="700">CLIENT 06</text>
+      <text x="48" y="40" text-anchor="middle" fill="#64748B" font-size="9">Local training</text>
+    </g>
+  </g>
+
+  <g fill="#22D3EE" filter="url(#small-glow)">
+    <circle r="4">
+      <animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path="M802 109C835 140 864 161 884 181"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.8;1" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4" fill="#A78BFA">
+      <animateMotion dur="3.1s" begin="0.5s" repeatCount="indefinite" path="M960 181C981 161 1010 140 1044 109"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.8;1" dur="3.1s" begin="0.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4" fill="#F0ABFC">
+      <animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite" path="M1060 220C1030 220 1005 220 984 220"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.8;1" dur="2.4s" begin="0.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4" fill="#34D399">
+      <animateMotion dur="3.3s" begin="0.8s" repeatCount="indefinite" path="M960 259C981 279 1010 300 1044 331"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.8;1" dur="3.3s" begin="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4" fill="#FBBF24">
+      <animateMotion dur="2.9s" begin="0.4s" repeatCount="indefinite" path="M884 259C864 279 835 300 802 331"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.8;1" dur="2.9s" begin="0.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4" fill="#67E8F9">
+      <animateMotion dur="2.6s" begin="1s" repeatCount="indefinite" path="M860 220C820 220 750 220 708 220"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.8;1" dur="2.6s" begin="1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="830" y="402" width="150" height="32" rx="16" fill="#102B2A" stroke="#276749"/>
+    <circle cx="850" cy="418" r="4" fill="#6EE7B7"/>
+    <text x="862" y="423" fill="#A7F3D0" font-size="11" font-weight="700">FITZ IV · 0.789</text>
+    <rect x="996" y="402" width="150" height="32" rx="16" fill="#172554" stroke="#3755A8"/>
+    <circle cx="1016" cy="418" r="4" fill="#93C5FD"/>
+    <text x="1028" y="423" fill="#BFDBFE" font-size="11" font-weight="700">GLOBAL · 0.729</text>
+  </g>
+</svg>

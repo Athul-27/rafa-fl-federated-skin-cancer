@@ -1,39 +1,31 @@
+<a id="rafa-fl"></a>
+
 <div align="center">
 
-# RAFA-FL
+<img src="assets/hero.svg" alt="RAFA-FL animated federated-learning project banner" width="100%">
 
-### Real-time Adaptive Fairness for Multi-Ethnic Skin Cancer Diagnosis in Federated Learning
-
-**Privacy-preserving. Fairness-aware. Skin-tone inclusive.**<br>
-A federated skin-cancer classifier that prioritizes the clients—and skin tones—that average accuracy leaves behind.
+<br>
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch 2.x](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Flower FL](https://img.shields.io/badge/Flower-FedAvg_%2B_RAFFA-FDBA74?style=flat-square)](https://flower.ai/)
 [![EfficientNet-B0](https://img.shields.io/badge/Backbone-EfficientNet--B0-2563EB?style=flat-square&logo=pytorch&logoColor=white)](https://arxiv.org/abs/1905.11946)
 [![Git LFS](https://img.shields.io/badge/Git_LFS-enabled-F63233?style=flat-square&logo=git&logoColor=white)](https://git-lfs.com/)
-![Research prototype](https://img.shields.io/badge/Status-Research_prototype-8B5CF6?style=flat-square)
-![MCA Dissertation](https://img.shields.io/badge/MCA-Dissertation_--_VIT-0F766E?style=flat-square)
 
-**[Overview](#overview) · [Method](#how-rafafll-works) · [Results](#results) · [Dataset](#dataset) · [Setup](#setup)**
+<br>
 
-</div>
-
-<div align="center">
-
-![25 diagnostic classes](https://img.shields.io/badge/25-diagnostic_classes-6366F1?style=for-the-badge)
-![10 federated clients](https://img.shields.io/badge/10-federated_clients-8B5CF6?style=for-the-badge)
-![5 clients per round](https://img.shields.io/badge/Top_5-clients_per_round-A855F7?style=for-the-badge)
-![72.9% final accuracy](https://img.shields.io/badge/72.9%25-final_global_accuracy-16A34A?style=for-the-badge)
+[![Overview](https://img.shields.io/badge/Overview-0E7490?style=for-the-badge)](#overview)
+[![Method](https://img.shields.io/badge/Method-6D28D9?style=for-the-badge)](#how-rafafll-works)
+[![Results](https://img.shields.io/badge/Results-16A34A?style=for-the-badge)](#results)
+[![Dataset](https://img.shields.io/badge/Dataset-9A3412?style=for-the-badge)](#dataset)
+[![Setup](https://img.shields.io/badge/Setup-334155?style=for-the-badge)](#setup)
 
 </div>
 
-> **The fairness gap:** A model can improve its average accuracy while still failing entire skin tones. RAFA-FL makes the performance of underrepresented skin tones the signal that drives federated client selection.
+<img src="assets/metrics.svg" alt="RAFA-FL at a glance: 25 diagnostic classes, 10 federated clients, 5 clients per round, 72.9% final accuracy, and a 25.1 point Fitzpatrick IV gain" width="100%">
 
 <div align="center">
-  <br>
-  <img src="assets/system_architecture.png" alt="RAFA-FL system architecture" width="92%">
-  <p><i>Figure 1 — Privacy-preserving, fairness-aware federated learning architecture.</i></p>
+  <img src="assets/divider.svg" alt="" width="72%">
 </div>
 
 ## Overview
@@ -43,6 +35,19 @@ Dermoscopy classifiers trained centrally raise serious privacy concerns: patient
 Standard **FedAvg optimizes average accuracy**. On skin-cancer data, that average can silently disadvantage patients with darker skin tones. **RAFA-FL corrects this at the server**: after every evaluation round, it scores clients on **Fitzpatrick IV–VI accuracy** and gives priority in the next training round to clients representing the worst-performing skin-tone groups.
 
 > **Core idea:** Fairness stops being an afterthought metric and becomes the client-selection signal itself.
+
+<img src="assets/features.svg" alt="Project features: privacy by design, fairness by default, and a research-ready federated-learning workflow" width="100%">
+
+### System Architecture
+
+<div align="center">
+  <img src="assets/system_architecture.png" alt="RAFA-FL system architecture" width="92%">
+  <p><i>Figure 1 — Privacy-preserving, fairness-aware federated learning architecture.</i></p>
+</div>
+
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="72%">
+</div>
 
 ## How RAFA-FL Works
 
@@ -67,15 +72,13 @@ selected_clients = sorted_clients[:NUM_CLIENTS_PER_ROUND]  # top-5 by priority
 
 Clients with lower priority scores have weaker accuracy on Fitzpatrick IV–V images and are therefore selected first. The five highest-priority clients participate in the next round, directing training capacity toward the groups the global model has not served well.
 
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="72%">
+</div>
+
 ## Results
 
-<div align="center">
-
-> **Fitzpatrick IV accuracy: 0.538 → 0.789**
->
-> A **25.1 percentage-point lift**, alongside a global accuracy gain from **0.558 to 0.729**.
-
-</div>
+<img src="assets/fairness_lift.svg" alt="Global accuracy improved from 55.8% to 72.9%, and Fitzpatrick IV accuracy improved from 53.8% to 78.9%" width="100%">
 
 <table>
   <tr>
@@ -101,6 +104,10 @@ Clients with lower priority scores have weaker accuracy on Fitzpatrick IV–V im
 - Fitzpatrick III accuracy increased by **16.3 percentage points**.
 - Fitzpatrick IV accuracy increased by **25.1 percentage points**, while Fitzpatrick I–II accuracy remained at 0.577 in the reported rounds.
 
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="72%">
+</div>
+
 ## Dataset
 
 The dataset spans **25 diagnostic classes** with per-image Fitzpatrick skin-type annotations. Both class and skin-type distributions are heavily imbalanced, motivating the focal loss and weighted sampling used in the centralized baseline.
@@ -111,6 +118,10 @@ The dataset spans **25 diagnostic classes** with per-image Fitzpatrick skin-type
   <p><i>Figure 4 — Diagnosis-class distribution.</i></p>
   <img src="assets/fitzpatrick_distribution.png" alt="Fitzpatrick skin type distribution" width="40%">
   <p><i>Figure 5 — Fitzpatrick skin-type distribution.</i></p>
+</div>
+
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="72%">
 </div>
 
 ## Setup
@@ -150,6 +161,10 @@ Implementation.ipynb  →  RAFA-FL
 
 > **Dataset note:** Dataset images are referenced by path in `DATA/COMBINED/combined_metadata.csv` and are not included in this repository.
 
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="72%">
+</div>
+
 ## Repository Structure
 
 | Path | Purpose |
@@ -185,11 +200,8 @@ Implementation.ipynb  →  RAFA-FL
 > **License:** No license is specified. All rights are reserved by the author unless otherwise stated.
 
 <div align="center">
-
-<br>
-
-**RAFA-FL — making federated skin-cancer classification fairer by design.**
-
-[Back to top](#rafa-fl)
-
+  <br>
+  <img src="assets/divider.svg" alt="" width="72%">
+  <p><b>RAFA-FL — making federated skin-cancer classification fairer by design.</b></p>
+  <a href="#rafa-fl">Back to top</a>
 </div>

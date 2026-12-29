@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" fill="none" role="img" aria-labelledby="metrics-title metrics-description">
+  <title id="metrics-title">RAFA-FL project metrics</title>
+  <desc id="metrics-description">25 diagnostic classes, 10 federated clients, 5 clients per round, 72.9 percent final global accuracy, and a 25.1 point Fitzpatrick IV gain.</desc>
+  <defs>
+    <linearGradient id="metric-background" x1="0" y1="0" x2="1200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#080D1C"/>
+      <stop offset="0.5" stop-color="#0D1429"/>
+      <stop offset="1" stop-color="#100D25"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="200" rx="24" fill="url(#metric-background)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="198.5" rx="23.25" stroke="#26334F"/>
+  <path d="M0 58H1200" stroke="#1E293B" stroke-opacity="0.75"/>
+  <circle cx="34" cy="29" r="4" fill="#22D3EE">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="48" y="34" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1.6" font-family="Arial, Helvetica, sans-serif">RAFA-FL · PROJECT AT A GLANCE</text>
+  <text x="1152" y="34" text-anchor="end" fill="#64748B" font-size="11" font-family="Arial, Helvetica, sans-serif">Rounds 0 → 5</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="48" y="78" width="208" height="94" rx="14" fill="#111A30" stroke="#263650"/>
+    <rect x="48" y="78" width="208" height="3" rx="1.5" fill="#22D3EE"/>
+    <circle cx="70" cy="101" r="4" fill="#22D3EE"/>
+    <text x="70" y="139" fill="#E0F2FE" font-size="34" font-weight="800">25</text>
+    <text x="70" y="159" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1.1">DIAGNOSTIC CLASSES</text>
+    <path d="M176 112H216M176 124H232M176 136H204" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+
+    <rect x="272" y="78" width="208" height="94" rx="14" fill="#111A30" stroke="#263650"/>
+    <rect x="272" y="78" width="208" height="3" rx="1.5" fill="#A78BFA"/>
+    <circle cx="294" cy="101" r="4" fill="#A78BFA"/>
+    <text x="294" y="139" fill="#EDE9FE" font-size="34" font-weight="800">10</text>
+    <text x="294" y="159" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1.1">FEDERATED CLIENTS</text>
+    <g fill="#A78BFA" fill-opacity="0.55">
+      <rect x="402" y="126" width="10" height="22" rx="3"/>
+      <rect x="418" y="114" width="10" height="34" rx="3"/>
+      <rect x="434" y="102" width="10" height="46" rx="3"/>
+      <rect x="450" y="110" width="10" height="38" rx="3"/>
+    </g>
+
+    <rect x="496" y="78" width="208" height="94" rx="14" fill="#111A30" stroke="#263650"/>
+    <rect x="496" y="78" width="208" height="3" rx="1.5" fill="#E879F9"/>
+    <circle cx="518" cy="101" r="4" fill="#E879F9"/>
+    <text x="518" y="139" fill="#FBE8FF" font-size="34" font-weight="800">5</text>
+    <text x="518" y="159" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1.1">CLIENTS PER ROUND</text>
+    <g transform="translate(626 126)">
+      <circle cx="0" cy="0" r="6" fill="#E879F9"/>
+      <circle cx="24" cy="-14" r="6" fill="#E879F9" fill-opacity="0.75"/>
+      <circle cx="24" cy="14" r="6" fill="#E879F9" fill-opacity="0.75"/>
+      <path d="M5 0H19M3 0L18 -11M3 0L18 11" stroke="#E879F9" stroke-opacity="0.55" stroke-width="2"/>
+    </g>
+
+    <rect x="720" y="78" width="208" height="94" rx="14" fill="#111A30" stroke="#263650"/>
+    <rect x="720" y="78" width="208" height="3" rx="1.5" fill="#34D399"/>
+    <circle cx="742" cy="101" r="4" fill="#34D399"/>
+    <text x="742" y="139" fill="#DCFCE7" font-size="34" font-weight="800">72.9%</text>
+    <text x="742" y="159" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1.1">FINAL GLOBAL ACCURACY</text>
+    <path d="M842 137L864 116L878 126L910 101" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M895 101H910V116" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="944" y="78" width="208" height="94" rx="14" fill="#111A30" stroke="#263650"/>
+    <rect x="944" y="78" width="208" height="3" rx="1.5" fill="#FBBF24"/>
+    <circle cx="966" cy="101" r="4" fill="#FBBF24"/>
+    <text x="966" y="139" fill="#FEF3C7" font-size="34" font-weight="800">+25.1</text>
+    <text x="966" y="159" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1.1">FITZ IV GAIN · POINTS</text>
+    <path d="M1074 136L1100 110L1114 122L1138 101" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1123 101H1138V116" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

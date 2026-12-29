@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" fill="none" role="img" aria-labelledby="features-title features-description">
+  <title id="features-title">Privacy, fairness, and research-ready federated learning</title>
+  <desc id="features-description">Three project highlights: patient images stay local, fairness-driven client selection targets weak skin-tone performance, and the implementation combines EfficientNet-B0, Flower, focal loss, and non-IID evaluation.</desc>
+  <defs>
+    <linearGradient id="feature-background" x1="0" y1="0" x2="1200" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#080D1C"/>
+      <stop offset="1" stop-color="#0D1227"/>
+    </linearGradient>
+    <linearGradient id="privacy-accent" x1="80" y1="70" x2="150" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <linearGradient id="fairness-accent" x1="465" y1="70" x2="535" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#E879F9"/>
+    </linearGradient>
+    <linearGradient id="research-accent" x1="850" y1="70" x2="920" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399"/>
+      <stop offset="1" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="250" rx="24" fill="url(#feature-background)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="248.5" rx="23.25" stroke="#26334F"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="40" y="34" width="350" height="182" rx="18" fill="#101A30" stroke="#25415A"/>
+    <rect x="425" y="34" width="350" height="182" rx="18" fill="#17162F" stroke="#43305C"/>
+    <rect x="810" y="34" width="350" height="182" rx="18" fill="#10231F" stroke="#2B5547"/>
+    <rect x="40" y="34" width="350" height="4" rx="2" fill="#22D3EE"/>
+    <rect x="425" y="34" width="350" height="4" rx="2" fill="#C084FC"/>
+    <rect x="810" y="34" width="350" height="4" rx="2" fill="#34D399"/>
+
+    <rect x="64" y="58" width="44" height="26" rx="8" fill="#12324A"/>
+    <text x="86" y="76" text-anchor="middle" fill="#A5F3FC" font-size="11" font-weight="800">01</text>
+    <path d="M90 103L110 94L130 103V127C130 141 110 151 110 151C110 151 90 141 90 127V103Z" fill="#12324A" stroke="url(#privacy-accent)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M101 119L108 126L121 111" stroke="#A5F3FC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <rect x="449" y="58" width="44" height="26" rx="8" fill="#38204E"/>
+    <text x="471" y="76" text-anchor="middle" fill="#E9D5FF" font-size="11" font-weight="800">02</text>
+    <circle cx="500" cy="121" r="24" fill="#38204E" stroke="url(#fairness-accent)" stroke-width="2.5"/>
+    <path d="M486 130L497 110L507 122L516 106" stroke="#F5D0FE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="539" cy="103" r="4" fill="#F0ABFC">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <rect x="834" y="58" width="44" height="26" rx="8" fill="#174537"/>
+    <text x="856" y="76" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="800">03</text>
+    <path d="M885 103L920 121L885 139V114L907 121L885 128" stroke="url(#research-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="#12382F"/>
+    <circle cx="941" cy="109" r="4" fill="#6EE7B7">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <text x="64" y="184" fill="#E0F2FE" font-size="21" font-weight="750">Privacy by design</text>
+    <text x="64" y="205" fill="#94A3B8" font-size="12">Patient images remain on client devices.</text>
+    <text x="449" y="184" fill="#F3E8FF" font-size="21" font-weight="750">Fairness by default</text>
+    <text x="449" y="205" fill="#A5B4FC" font-size="12">Weak groups drive next-round priority.</text>
+    <text x="834" y="184" fill="#DCFCE7" font-size="21" font-weight="750">Research ready</text>
+    <text x="834" y="205" fill="#86EFAC" font-size="12">EfficientNet-B0 · Flower · non-IID evaluation</text>
+
+    <text x="40" y="240" fill="#475569" font-size="10" font-weight="700" letter-spacing="1.2">LOCAL DATA</text>
+    <text x="425" y="240" fill="#475569" font-size="10" font-weight="700" letter-spacing="1.2">ADAPTIVE SELECTION</text>
+    <text x="810" y="240" fill="#475569" font-size="10" font-weight="700" letter-spacing="1.2">REPRODUCIBLE WORKFLOW</text>
+  </g>
+</svg>
