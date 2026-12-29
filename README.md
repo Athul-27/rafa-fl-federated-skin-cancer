@@ -4,86 +4,120 @@
 
 ### Real-time Adaptive Fairness for Multi-Ethnic Skin Cancer Diagnosis in Federated Learning
 
-*Privacy-preserving, fairness-aware federated learning for dermoscopic skin cancer classification — because a model that's accurate on average can still fail entire skin tones.*
+**Privacy-preserving. Fairness-aware. Skin-tone inclusive.**<br>
+A federated skin-cancer classifier that prioritizes the clients—and skin tones—that average accuracy leaves behind.
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Flower](https://img.shields.io/badge/Flower-FedAvg%20%2B%20custom%20strategy-FDBA74?style=flat)](https://flower.ai/)
-[![EfficientNet](https://img.shields.io/badge/Backbone-EfficientNet--B0-2563eb?style=flat)](https://arxiv.org/abs/1905.11946)
-[![Git LFS](https://img.shields.io/badge/Git%20LFS-enabled-F60?style=flat)](https://git-lfs.com/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch 2.x](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Flower FL](https://img.shields.io/badge/Flower-FedAvg_%2B_RAFFA-FDBA74?style=flat-square)](https://flower.ai/)
+[![EfficientNet-B0](https://img.shields.io/badge/Backbone-EfficientNet--B0-2563EB?style=flat-square&logo=pytorch&logoColor=white)](https://arxiv.org/abs/1905.11946)
+[![Git LFS](https://img.shields.io/badge/Git_LFS-enabled-F63233?style=flat-square&logo=git&logoColor=white)](https://git-lfs.com/)
+![Research prototype](https://img.shields.io/badge/Status-Research_prototype-8B5CF6?style=flat-square)
+![MCA Dissertation](https://img.shields.io/badge/MCA-Dissertation_--_VIT-0F766E?style=flat-square)
+
+**[Overview](#overview) · [Method](#how-rafafll-works) · [Results](#results) · [Dataset](#dataset) · [Setup](#setup)**
 
 </div>
 
-## System Architecture
+<div align="center">
 
-<p align="center">
-  <img src="assets/system_architecture.png" alt="RAFA-FL system architecture" width="90%">
-</p>
+![25 diagnostic classes](https://img.shields.io/badge/25-diagnostic_classes-6366F1?style=for-the-badge)
+![10 federated clients](https://img.shields.io/badge/10-federated_clients-8B5CF6?style=for-the-badge)
+![5 clients per round](https://img.shields.io/badge/Top_5-clients_per_round-A855F7?style=for-the-badge)
+![72.9% final accuracy](https://img.shields.io/badge/72.9%25-final_global_accuracy-16A34A?style=for-the-badge)
+
+</div>
+
+> **The fairness gap:** A model can improve its average accuracy while still failing entire skin tones. RAFA-FL makes the performance of underrepresented skin tones the signal that drives federated client selection.
+
+<div align="center">
+  <br>
+  <img src="assets/system_architecture.png" alt="RAFA-FL system architecture" width="92%">
+  <p><i>Figure 1 — Privacy-preserving, fairness-aware federated learning architecture.</i></p>
+</div>
 
 ## Overview
 
-Dermoscopy classifiers trained centrally raise serious privacy concerns — patient images never leave the hospital, so how do you train a shared model? **Federated Learning (FL)** keeps images on-device and only exchanges model updates. But standard **FedAvg optimizes average accuracy**, and on skin cancer data that average silently disadvantages patients with darker skin tones.
+Dermoscopy classifiers trained centrally raise serious privacy concerns: patient images normally must remain within hospital systems. **Federated Learning (FL)** addresses this by keeping images on client devices and exchanging model updates instead.
 
-**RAFA-FL** fixes this at the server: after every evaluation round, each client is scored on its **Fitzpatrick IV–VI accuracy**, and the clients representing the *worst-performing skin tones* get priority in the next training round. Fairness stops being an afterthought metric and becomes the client-selection signal itself.
+Standard **FedAvg optimizes average accuracy**. On skin-cancer data, that average can silently disadvantage patients with darker skin tones. **RAFA-FL corrects this at the server**: after every evaluation round, it scores clients on **Fitzpatrick IV–VI accuracy** and gives priority in the next training round to clients representing the worst-performing skin-tone groups.
+
+> **Core idea:** Fairness stops being an afterthought metric and becomes the client-selection signal itself.
 
 ## How RAFA-FL Works
 
-1. **Pre-process** the dermoscopic dataset — 25 diagnostic classes, Fitzpatrick skin-type labels attached to every image.
-2. **Partition** data across 10 simulated clients to create heterogeneous (non-IID) participation.
-3. **Train a centralized EfficientNet-B0 baseline** (focal loss + label smoothing, two-stage fine-tuning) → `best_efficientnet_b0.pth`, used to initialize the federated server.
-4. **Simulate FL** with [Flower](https://flower.ai): each round clients train locally, the server aggregates via FedAvg and evaluates per skin type.
-5. **Apply `RAFAStrategy`** — a `FedAvg` subclass that overrides `configure_fit`:
+### The pipeline
 
-   ```python
-   priority_score = 1.0 - ((fitz_4_acc + fitz_5_acc) / 2.0)
-   selected_clients = sorted_clients[:NUM_CLIENTS_PER_ROUND]  # top-5 by priority
-   ```
+| Stage | What happens |
+|:---:|---|
+| **1. Pre-process** | Clean the dermoscopic dataset, map diagnostic labels, attach Fitzpatrick skin-type annotations, and prepare the 25-class classification task. |
+| **2. Partition** | Distribute the data across **10 simulated clients**, creating heterogeneous, non-IID participation. |
+| **3. Initialize** | Train a centralized **EfficientNet-B0** baseline with focal loss, label smoothing, and two-stage fine-tuning; use `best_efficientnet_b0.pth` to initialize the server. |
+| **4. Federated training** | Run [Flower](https://flower.ai): clients train locally, FedAvg aggregates updates, and the server evaluates accuracy by Fitzpatrick skin type. |
+| **5. Fairness-aware selection** | Apply `RAFAStrategy` to prioritize clients serving the skin tones with the weakest evaluation accuracy. |
 
-   Clients serving underrepresented skin tones are preferentially selected each round.
+### The fairness signal
+
+`RAFAStrategy` subclasses Flower's `FedAvg` and overrides `configure_fit`:
+
+```python
+priority_score = 1.0 - ((fitz_4_acc + fitz_5_acc) / 2.0)
+selected_clients = sorted_clients[:NUM_CLIENTS_PER_ROUND]  # top-5 by priority
+```
+
+Clients with lower priority scores have weaker accuracy on Fitzpatrick IV–V images and are therefore selected first. The five highest-priority clients participate in the next round, directing training capacity toward the groups the global model has not served well.
 
 ## Results
 
-<p align="center">
-  <img src="assets/training_progress.png" alt="Training progress: accuracy and loss per federated round" width="49%">
-  <img src="assets/fairness_comparison.png" alt="Accuracy by Fitzpatrick skin type, round 0 vs round 5" width="49%">
-</p>
+<div align="center">
+
+> **Fitzpatrick IV accuracy: 0.538 → 0.789**
+>
+> A **25.1 percentage-point lift**, alongside a global accuracy gain from **0.558 to 0.729**.
+
+</div>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/training_progress.png" alt="Training progress: accuracy and loss per federated round" width="100%">
+      <p align="center"><i>Figure 2 — Accuracy and loss across federated rounds.</i></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/fairness_comparison.png" alt="Accuracy by Fitzpatrick skin type, round 0 versus round 5" width="100%">
+      <p align="center"><i>Figure 3 — Per-skin-type accuracy, round 0 versus round 5.</i></p>
+    </td>
+  </tr>
+</table>
 
 | Round | Global Accuracy | Fitzpatrick I–II | Fitzpatrick III | Fitzpatrick IV | Fitzpatrick V |
-|-------|-----------------|------------------|-----------------|----------------|----------------|
-| 0 (init) | 0.558 | 0.577 | 0.503 | 0.538 | 0.584 |
-| 5 (final) | **0.729** | 0.577 | 0.666 | **0.789** | 0.710 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **0 — initialization** | 0.558 | 0.577 | 0.503 | 0.538 | 0.584 |
+| **5 — final** | **0.729** | 0.577 | 0.666 | **0.789** | 0.710 |
 
-Fairness-driven selection lifted **Fitzpatrick IV accuracy by ~25 points** (0.538 → 0.789) and closed the performance gap between skin-tone groups.
+**Key takeaways**
+
+- Global accuracy increased by **17.1 percentage points**.
+- Fitzpatrick III accuracy increased by **16.3 percentage points**.
+- Fitzpatrick IV accuracy increased by **25.1 percentage points**, while Fitzpatrick I–II accuracy remained at 0.577 in the reported rounds.
 
 ## Dataset
 
-The dataset spans 25 diagnostic classes with per-image Fitzpatrick skin-type annotations. The class and skin-type distributions are heavily imbalanced — motivating the focal loss and weighted sampling in the centralized baseline.
+The dataset spans **25 diagnostic classes** with per-image Fitzpatrick skin-type annotations. Both class and skin-type distributions are heavily imbalanced, motivating the focal loss and weighted sampling used in the centralized baseline.
 
-<p align="center">
-  <img src="assets/diagnosis_distribution.png" alt="Diagnosis class distribution" width="49%">
-  <img src="assets/fitzpatrick_distribution.png" alt="Fitzpatrick skin type distribution" width="30%">
-</p>
+<div align="center">
+  <br>
+  <img src="assets/diagnosis_distribution.png" alt="Diagnosis class distribution" width="58%">
+  <p><i>Figure 4 — Diagnosis-class distribution.</i></p>
+  <img src="assets/fitzpatrick_distribution.png" alt="Fitzpatrick skin type distribution" width="40%">
+  <p><i>Figure 5 — Fitzpatrick skin-type distribution.</i></p>
+</div>
 
-## Repository Structure
+## Setup
 
-| Path | Purpose |
-|------|---------|
-| `Pre-processing.ipynb` | Dataset cleaning, label mapping, Fitzpatrick annotation, train/val/test splits |
-| `partition_data.ipynb` | Non-IID partitioning across 10 federated clients |
-| `train_effnet.ipynb` | Centralized EfficientNet-B0 baseline (focal loss, two-stage fine-tuning, albumentations) |
-| `Flower.ipynb` | Flower simulation with standard FedAvg (baseline) |
-| `Implementation.ipynb` | **RAFA-FL**: `RAFAStrategy` fairness-driven selection + per-Fitzpatrick reporting |
-| `assets/make_charts.py` | Script that regenerates the results charts |
-| `DATA/COMBINED/combined_metadata.csv` | Dataset metadata (image paths, diagnosis + Fitzpatrick labels) — *LFS* |
-| `*.pth` | Trained model weights — *LFS* |
+### 1. Clone and fetch the model weights
 
-## Model Weights (Git LFS)
-
-| File | Description |
-|------|-------------|
-| `best_efficientnet_b0.pth` | Best centralized EfficientNet-B0 — initializes federated training |
-| `best_centralized_model.pth` | Alternative centralized checkpoint |
-| `best_final_centralized_model.pth` | EfficientNet-B2 experiment (did not outperform B0; kept for reference) |
+The repository uses **Git LFS** for metadata and trained checkpoints:
 
 ```bash
 git clone https://github.com/Athul-27/rafa-fl-federated-skin-cancer.git
@@ -91,18 +125,71 @@ cd rafa-fl-federated-skin-cancer
 git lfs pull
 ```
 
-## Setup
+### 2. Install dependencies
 
 ```bash
 pip install torch torchvision flwr pandas numpy scikit-learn \
             opencv-python albumentations matplotlib tqdm
 ```
 
-Run the notebooks in order: **Pre-processing → partition_data → train_effnet → Flower (baseline) → Implementation (RAFA-FL)**.
+### 3. Run the notebooks
 
-> Dataset images are referenced by path in `combined_metadata.csv` and are not included in this repository.
+Run the notebooks in this order:
+
+```text
+Pre-processing.ipynb
+        ↓
+partition_data.ipynb
+        ↓
+train_effnet.ipynb
+        ↓
+Flower.ipynb  →  Baseline FedAvg
+        ↓
+Implementation.ipynb  →  RAFA-FL
+```
+
+> **Dataset note:** Dataset images are referenced by path in `DATA/COMBINED/combined_metadata.csv` and are not included in this repository.
+
+## Repository Structure
+
+| Path | Purpose |
+|---|---|
+| `Pre-processing.ipynb` | Dataset cleaning, label mapping, Fitzpatrick annotation, and train/validation/test splits |
+| `partition_data.ipynb` | Non-IID partitioning across 10 federated clients |
+| `train_effnet.ipynb` | Centralized EfficientNet-B0 baseline: focal loss, two-stage fine-tuning, and albumentations |
+| `Flower.ipynb` | Flower simulation with standard FedAvg as the baseline |
+| `Implementation.ipynb` | **RAFA-FL:** `RAFAStrategy`, fairness-driven selection, and per-Fitzpatrick reporting |
+| `assets/make_charts.py` | Regenerates the results charts |
+| `DATA/COMBINED/combined_metadata.csv` | Image paths, diagnosis labels, and Fitzpatrick labels; stored with Git LFS |
+| `*.pth` | Trained model checkpoints; stored with Git LFS |
+
+<details>
+<summary><b>Model weights and experiments</b></summary>
+
+<br>
+
+| File | Description |
+|---|---|
+| `best_efficientnet_b0.pth` | Best centralized EfficientNet-B0 checkpoint; initializes federated training |
+| `best_centralized_model.pth` | Alternative centralized checkpoint |
+| `best_final_centralized_model.pth` | EfficientNet-B2 experiment kept for reference; it did not outperform B0 |
+
+</details>
 
 ## Notes
 
-- Academic work (MCA Dissertation, VIT) — research/educational use, **not a medical device**.
-- No license specified — all rights reserved by the author unless otherwise stated.
+> [!IMPORTANT]
+> **Research and educational use only.** This academic MCA Dissertation project at VIT is **not a medical device** and is not intended for clinical diagnosis.
+
+> [!NOTE]
+> **License:** No license is specified. All rights are reserved by the author unless otherwise stated.
+
+<div align="center">
+
+<br>
+
+**RAFA-FL — making federated skin-cancer classification fairer by design.**
+
+[Back to top](#rafa-fl)
+
+</div>
